@@ -1,8 +1,9 @@
 // API client + AuthContext for DakEvents.
+import { BACKEND_URL } from "@/src/features";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { storage } from "@/src/utils/storage";
 
-const API_BASE = `${process.env.EXPO_PUBLIC_BACKEND_URL}/api`;
+const API_BASE = `${BACKEND_URL}/api`;
 // NOTE: SecureStore keys may only contain [A-Za-z0-9._-]. A leading "@"
 // makes every native read/write throw, so the token silently never persists.
 const TOKEN_KEY = "dak.token";
