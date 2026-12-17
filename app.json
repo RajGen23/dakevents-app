@@ -59,6 +59,12 @@
     "experiments": {
       "typedRoutes": true
     },
+    "owner": "gaurav19983",
+    "extra": {
+      "eas": {
+        "projectId": "a38ab284-a38e-419f-a7f7-2db243ecd6db"
+      }
+    },
     "description": "Planification de mariage : invités, budget, prestataires et invitations."
   }
 }
