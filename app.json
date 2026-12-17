@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "DakEvents",
+    "slug": "dakevents",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/dakevents-icon.png",
+    "scheme": "dakevents",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.dakevents.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "fr",
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/dakevents-adaptive.png",
+        "backgroundColor": "#FFE7EE"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.dakevents.app",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/dakevents-icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/dakevents-splash.png",
+          "imageWidth": 260,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "DakEvents utilise les photos que vous choisissez pour vos invitations, votre galerie et votre fiche prestataire.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "description": "Planification de mariage : invités, budget, prestataires et invitations."
+  }
+}
