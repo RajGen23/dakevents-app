@@ -5,6 +5,7 @@
   },
   "build": {
     "preview": {
+      "node": "22.22.0",
       "distribution": "internal",
       "env": {
         "EXPO_PUBLIC_BACKEND_URL": "https://dakevents-api-production.up.railway.app"
@@ -14,6 +15,7 @@
       }
     },
     "production": {
+      "node": "22.22.0",
       "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_BACKEND_URL": "https://dakevents-api-production.up.railway.app"
