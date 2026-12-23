@@ -110,7 +110,8 @@ export default function Checklist() {
             <HeaderActionBtn icon="sparkles" label={t("use_defaults") as any || "Use defaults"} color="#D6577A" onPress={async () => { await apiFetch("/tasks/seed-default", { method: "POST" }); load(); }} testID="checklist-seed-btn" />
           ) : (
             <>
-              <HeaderActionBtn icon="refresh" label={t("reset_defaults_fr") as any} color="#D6577A" onPress={() => {
+              {/* Icon only: with its long label the title no longer fitted. */}
+              <HeaderActionBtn icon="refresh" accessibilityLabel={t("reset_defaults_fr") as any} color="#D6577A" onPress={() => {
                 Alert.alert(
                   t("reset_defaults_fr") as any,
                   t("reset_defaults_confirm") as any,
@@ -150,7 +151,7 @@ export default function Checklist() {
                   const rows = tasks.map((t) => `<tr><td style="width:30px">${t.completed ? "☑" : "☐"}</td><td>${t.title}</td><td class="muted">${t.category || ""}</td></tr>`).join("");
                   return `<h2>${PHASE_LABELS[p]?.fr || p} <span class="pill">${done}/${tasks.length}</span></h2><table>${rows}</table>`;
                 }).join("");
-                await exportHtmlAsPdf(wrapPdf("Wedding Checklist", sections), "checklist.pdf");
+                await exportHtmlAsPdf(wrapPdf(t("checklist") as string, sections), "checklist.pdf");
               }} testID="checklist-pdf-btn" />
             </>
           )

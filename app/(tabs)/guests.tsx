@@ -164,13 +164,13 @@ export default function Guests() {
         </Pressable>
       </View>
 
-      {/* Side filter (Bride / Groom / Both) */}
+      {/* Side filter: bride's side / groom's side / both */}
       <View style={[s.filterRow, { marginBottom: 4 }]}>
         {([
-          ["all", "All"],
-          ["bride", "♀ Bride"],
-          ["groom", "♂ Groom"],
-          ["both", "Both"],
+          ["all", t("all")],
+          ["bride", `♀ ${t("bride")}`],
+          ["groom", `♂ ${t("groom")}`],
+          ["both", t("both")],
         ] as const).map(([k, lbl]) => (
           <Pressable
             key={k}

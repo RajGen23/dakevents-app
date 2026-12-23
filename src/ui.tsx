@@ -293,7 +293,8 @@ export function ScreenHeader({
         </Pressable>
       ) : null}
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text style={ui.screenHeaderTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+        {/* Two lines rather than "Programme du…" next to several buttons. */}
+        <Text style={ui.screenHeaderTitle} numberOfLines={2}>
           {title}
         </Text>
         {subtitle ? (
@@ -313,12 +314,14 @@ export function ScreenHeader({
 export function HeaderActionBtn({
   icon,
   label,
+  accessibilityLabel,
   color = "#D6577A",
   onPress,
   testID,
 }: {
   icon: any;
   label?: string;
+  accessibilityLabel?: string;
   color?: string;
   onPress: () => void;
   testID?: string;
@@ -327,6 +330,8 @@ export function HeaderActionBtn({
     <Pressable
       onPress={onPress}
       testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel || label}
       style={[ui.screenHeaderActionBtn, { backgroundColor: color }]}
     >
       <Ionicons name={icon} size={14} color="#fff" />

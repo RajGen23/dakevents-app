@@ -118,7 +118,7 @@ export default function Seating() {
       <View style={s.header}>
         <Pressable onPress={() => router.back()} style={s.iconBtn}><Ionicons name="chevron-back" size={20} color={luxe.textHeading} /></Pressable>
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={s.title} numberOfLines={1}>{label("Seating Plan", "Plan de table")}</Text>
+          <Text style={s.title} numberOfLines={2}>{label("Seating Plan", "Plan de table")}</Text>
           <Text style={s.subtitle} numberOfLines={1}>{tables.length} {label("tables", "tables")} • {guests.length - unassigned.length}/{guests.length} {label("seated", "assis")}</Text>
         </View>
         <Pressable onPress={() => setView3D((v) => !v)} style={[s.viewBtn, view3D && { backgroundColor: luxe.rose }]} testID="seating-3d-toggle">
